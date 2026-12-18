@@ -140,7 +140,7 @@ nav ul a:hover{color:var(--head)}
 .hwa:hover{background:var(--petroleo);color:#fff}
 .hwa svg{width:22px;height:22px}
 .hhint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:3;font-size:13px;color:var(--soft);background:rgba(255,255,255,.7);padding:5px 12px;border-radius:0;pointer-events:none;transition:opacity .6s;white-space:nowrap}
-@media(max-width:640px){.hero{min-height:88svh}.hbar{padding-top:12px}.hpill{font-size:14px;padding:8px 14px}.hfoot{flex-direction:column;align-items:stretch}.hwa{width:100%}.hhint{bottom:28px;font-size:12px}.floaty{--S:180px;--k:.62}}
+@media(max-width:640px){.hero{min-height:0}.hcenter{padding:110px 16px 110px}.hbar{padding-top:12px}.hpill{font-size:14px;padding:8px 14px}.hfoot{flex-direction:column;align-items:stretch}.hwa{width:100%}.hhint{bottom:28px;font-size:12px}.floaty{--S:min(80vw,310px);--k:.62}}
 </style>
 <header class="hero" id="inicio">
   <div class="hbar">
@@ -148,7 +148,7 @@ nav ul a:hover{color:var(--head)}
   </div>
   <div class="hcenter">
     <h1 class="plx" data-s=".32" data-m="-10"><span>Helados</span><span class="l2">caseros y</span><span class="l3">saludables</span></h1>
-    <p class="hsub plx" data-s=".22" data-m="-6"><span>Lic. Estefanía Suárez</span><i>•</i><span>Nutricionista</span><i>•</i><span>MP 775</span><i>•</i><span>@esuarez.nutricion</span></p>
+    <p class="hsub plx" data-s=".22" data-m="-6"><span>Lic. Estefanía Suárez</span><i>•</i><span>Nutricionista</span><i>•</i><span>MP 775</span></p>
   </div>
   <div id="fls" class="plx" data-s="-.18" data-m="26"></div>
 </header>
@@ -710,7 +710,7 @@ let W=0,H=0,S=200,last=performance.now(),vis=true,MOB=false;
 function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;S=FL[0].el.offsetWidth;MOB=W<640;
  FL.forEach(f=>{const b=f.el.querySelectorAll(".fl-ing");if(b.length>3){const q=MOB?[[-.72,-1.12],[.62,-1.3]]:[[-.56,-1.02],[.4,-1.16]];[2,3].forEach((k,j)=>{b[k].style.setProperty("--x",q[j][0]);b[k].style.setProperty("--y",q[j][1]);});}});}
 function target(f){const sp=RM?.04:.15,t=f.t;
- if(MOB)return [W/2+Math.sin(t*sp)*W*.14, H*.46+Math.sin(t*sp*1.6+1)*H*.08];
+ if(MOB)return [W/2+Math.sin(t*sp)*W*.08, H*.53+Math.sin(t*sp*1.6+1)*H*.04];
  return [W*.5+Math.sin(t*sp)*W*.24+Math.sin(t*sp*2.3)*W*.04, H*.5+Math.sin(t*sp*1.7)*H*.14];}
 function clampOpen(tx,ty){const rx=Math.min(S*(MOB?1.15:1.7),W/2);return [Math.min(Math.max(tx,rx),W-rx),Math.min(Math.max(ty,S*1.05),Math.max(S*1.05,H-S*1.05-30))];}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
